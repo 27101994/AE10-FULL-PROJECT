@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode Blue Theme */
+  --color-dark-bg: 239 246 255;
+  /* blue-50: Fresh light blue background */
+  --color-dark-surface: 255 255 255;
+  /* white: Clean surface for contrast */
+  --color-dark-elevated: 219 234 254;
+  /* blue-100: Distinct secondary blue */
+  --color-dark-border: 191 219 254;
+  /* blue-200: Soft blue border */
+  --color-dark-text: 30 58 138;
+  /* blue-900: Deep blue text */
+  --color-dark-muted: 71 85 105;
+  /* slate-600: Readable muted text */
+}
+
+.dark {
+  --color-dark-bg: 9 11 16;
+  --color-dark-surface: 18 22 32;
+  --color-dark-elevated: 26 32 46;
+  --color-dark-border: 255 255 255;
+  --color-dark-text: 226 232 240;
+  --color-dark-muted: 148 163 184;
+}
+
+@layer base {
+  * {
+    @apply border-dark-border;
+  }
+
+  body {
+    @apply bg-dark-bg text-dark-text font-sans antialiased bg-gradient-mesh min-h-screen selection:bg-primary-500/30 selection:text-white;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded-full hover:bg-dark-muted transition-colors;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+
+  /* Glassmorphism Logic */
+  /* Glassmorphism Logic */
+  .glass-panel {
+    @apply bg-white/90 dark:bg-dark-surface/40 backdrop-blur-xl border border-slate-200 dark:border-dark-border/10 shadow-2xl dark:shadow-glass;
+  }
+
+  .glass-card {
+    @apply bg-white/90 dark:bg-dark-elevated/30 backdrop-blur-md border border-slate-200/80 dark:border-dark-border/10 shadow-lg hover:shadow-2xl dark:shadow-none dark:hover:shadow-glass-hover transition-all duration-300;
+  }
+
+  .glass-input {
+    @apply bg-white/95 dark:bg-dark-bg/50 border border-slate-300 dark:border-dark-border/10 text-dark-text placeholder-dark-muted focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 backdrop-blur-sm shadow-sm dark:shadow-none;
+  }
+
+  /* Modern Buttons */
+  .btn {
+    @apply px-5 py-2.5 rounded-xl font-medium transition-all duration-300 active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-500 text-white shadow-lg shadow-primary-500/30 hover:shadow-xl hover:shadow-primary-500/40 hover:scale-[1.02] active:scale-95 border border-white/10;
+  }
+
+  .btn-secondary {
+    @apply bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-dark-text border border-slate-300 dark:border-white/5 shadow-sm hover:shadow-md backdrop-blur-sm;
+  }
+
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-600 to-red-500 text-white shadow-lg shadow-red-500/30 hover:shadow-xl hover:shadow-red-500/40 hover:scale-[1.02] active:scale-95;
+  }
+
+  .btn-success {
+    @apply bg-gradient-to-r from-emerald-600 to-status-success text-white shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/40 hover:scale-[1.02] active:scale-95 border border-white/10;
+  }
+
+  /* Cards - MOVED TO JSX TO FIX BUILD CRASH
+  .card {
+    @apply glass-card rounded-2xl p-6;
+  }
+  .tile-card {
+    @apply card relative overflow-hidden group cursor-pointer hover:-translate-y-1 hover:shadow-neon transition-all duration-500;
+  }
+  */
+
+  .tile-card-pseudo::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-primary-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500;
+  }
+
+  /* Inputs */
+  .input {
+    @apply glass-input rounded-xl px-4 py-3 outline-none;
+  }
+
+  /* Badges */
+  .badge {
+    @apply px-2.5 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider border;
+  }
+
+  .badge-primary {
+    @apply bg-primary-500/10 text-primary-400 border-primary-500/20;
+  }
+
+  .badge-success {
+    @apply bg-status-success/10 text-status-success border-status-success/20;
+  }
+
+  .badge-warning {
+    @apply bg-status-warning/10 text-status-warning border-status-warning/20;
+  }
+
+  .badge-error {
+    @apply bg-status-error/10 text-status-error border-status-error/20;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-primary-200 to-primary-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-light {
+    @apply bg-gradient-to-r from-primary-600 via-primary-500 to-blue-500 bg-clip-text text-transparent;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .gradient-border {
+    border-image: linear-gradient(135deg, rgba(14, 165, 233, 0.5), rgba(59, 130, 246, 0.5)) 1;
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.2), 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .shadow-glow-hover:hover {
+    box-shadow: 0 0 30px rgba(14, 165, 233, 0.3), 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slam {
+  0% {
+    transform: scale(3);
+    opacity: 0;
+  }
+
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  60% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up-fade {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-slam {
+  animation: slam 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-slide-up-fade {
+  animation: slide-up-fade 0.6s ease-out forwards;
+}
+
+.animate-flash {
+  animation: flash 0.5s ease-out forwards;
+}
+
+@keyframes ping-once {
+
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-ping-once {
+  animation: ping-once 0.5s cubic-bezier(0, 0, 0.2, 1) forwards;
+}

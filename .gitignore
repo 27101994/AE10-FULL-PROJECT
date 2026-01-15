@@ -1,0 +1,53 @@
+####################################
+# OS / Editor / IDE
+####################################
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+
+####################################
+# Laravel Backend (backend/)
+####################################
+backend/vendor/
+backend/node_modules/
+backend/public/storage
+backend/storage/*.key
+backend/storage/*.log
+backend/storage/framework/
+backend/storage/framework/cache/
+backend/storage/framework/sessions/
+backend/storage/framework/views/
+backend/bootstrap/cache/
+backend/.env
+backend/.env.*
+backend/.phpunit.result.cache
+
+####################################
+# React Frontend (frontend/)
+####################################
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.env
+frontend/.env.*
+frontend/.vite/
+
+####################################
+# Testing / Coverage
+####################################
+coverage/
+*.coverage
+
+####################################
+# Misc
+####################################
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
